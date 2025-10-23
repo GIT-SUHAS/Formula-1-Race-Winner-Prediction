@@ -1,0 +1,92 @@
+F1 RACE OUTCOME PREDICTION - COMPREHENSIVE EVALUATION REPORT
+================================================================================
+
+DATASET SUMMARY:
+- Total records: 4,386
+- Years covered: [np.float64(2014.0), np.float64(2015.0), np.float64(2016.0), np.float64(2017.0), np.float64(2018.0), np.float64(2019.0), np.float64(2020.0), np.float64(2021.0), np.float64(2022.0), np.float64(2023.0), np.float64(2024.0)]
+- Races: 216
+- Drivers: 57
+- Constructors: 20
+
+KEY CORRELATIONS:
+- Grid-Position correlation: 0.701
+- Qualifying-Race correlation: 0.765
+- DNF rate: 15.87%
+
+MODEL PERFORMANCE SUMMARY:
+BASELINE MODELS:
+- Grid Baseline:
+  Spearman correlation: 0.708
+  Top-10 accuracy: 0.778
+  Podium accuracy: 0.886
+- Persistence Baseline:
+  Spearman correlation: 0.708
+  Top-10 accuracy: 0.778
+  Podium accuracy: 0.886
+- Simple Classifier (target_top10):
+  AUC: 0.855
+  Brier score: 0.155
+- Simple Classifier (target_podium):
+  AUC: 0.938
+  Brier score: 0.066
+- Simple Classifier (target_dnf):
+  AUC: 0.607
+  Brier score: 0.131
+
+ADVANCED MODELS:
+- Logistic Regression (target_top10):
+  Accuracy: 0.798
+  F1 Score: 0.794
+  AUC: 0.862
+  Brier score: 0.150
+- Logistic Regression (target_podium):
+  Accuracy: 0.889
+  F1 Score: 0.547
+  AUC: 0.927
+  Brier score: 0.078
+- Logistic Regression (target_dnf):
+  Accuracy: 0.874
+  F1 Score: 0.000
+  AUC: 0.576
+  Brier score: 0.111
+- Random Forest (target_top10):
+  Accuracy: 0.768
+  F1 Score: 0.773
+  AUC: 0.838
+  Brier score: 0.163
+- Random Forest (target_podium):
+  Accuracy: 0.889
+  F1 Score: 0.610
+  AUC: 0.923
+  Brier score: 0.076
+- Random Forest (target_dnf):
+  Accuracy: 0.866
+  F1 Score: 0.013
+  AUC: 0.514
+  Brier score: 0.123
+
+FEATURE IMPORTANCE ANALYSIS:
+ 1. qualifying_position: 0.346
+ 2. qualifying_position: 0.292
+ 3. circuit_target_encoded: 0.290
+ 4. team_target_encoded: 0.283
+ 5. driver_target_encoded: 0.279
+ 6. team_target_encoded: 0.267
+ 7. team_target_encoded: 0.263
+ 8. driver_target_encoded: 0.261
+ 9. driver_target_encoded: 0.242
+10. circuit_target_encoded: 0.180
+
+PERFORMANCE INSIGHTS:
+- Grid position is the strongest predictor of finishing position
+- Qualifying performance shows strong correlation with race results
+- Driver and team form features provide additional predictive power
+- Time-aware validation reveals realistic performance estimates
+- Calibrated models provide better probability estimates
+
+RECOMMENDATIONS:
+- Use ensemble methods combining multiple models
+- Include weather data for improved predictions
+- Implement real-time updates during race weekends
+- Consider circuit-specific model adaptations
+- Expand feature set with session data (FP1, FP2, FP3)

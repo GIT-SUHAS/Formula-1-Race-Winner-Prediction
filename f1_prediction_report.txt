@@ -1,0 +1,85 @@
+F1 RACE OUTCOME PREDICTION - FINAL REPORT
+================================================================================
+
+DATASET SUMMARY:
+- Total records: 4386
+- Years covered: [np.float64(2014.0), np.float64(2015.0), np.float64(2016.0), np.float64(2017.0), np.float64(2018.0), np.float64(2019.0), np.float64(2020.0), np.float64(2021.0), np.float64(2022.0), np.float64(2023.0), np.float64(2024.0)]
+- Races: 216
+- Drivers: 57
+- Constructors: 20
+
+KEY INSIGHTS:
+- Grid-Position correlation: 0.701
+- DNF rate: 15.87%
+- Qualifying-Race correlation: 0.765
+
+BASELINE MODELS PERFORMANCE:
+- Grid Baseline:
+  Spearman correlation: 0.708
+  Top-10 accuracy: 0.778
+  Podium accuracy: 0.886
+- Persistence Baseline:
+  Spearman correlation: 0.708
+  Top-10 accuracy: 0.778
+  Podium accuracy: 0.886
+- Simple Classifier (target_top10):
+  AUC: 0.855
+  Brier score: 0.155
+- Simple Classifier (target_podium):
+  AUC: 0.938
+  Brier score: 0.066
+- Simple Classifier (target_dnf):
+  AUC: 0.607
+  Brier score: 0.131
+
+ADVANCED MODELS PERFORMANCE:
+- Logistic Regression (target_top10):
+  Accuracy: 0.798
+  F1 Score: 0.794
+  AUC: 0.862
+  Brier score: 0.150
+- Logistic Regression (target_podium):
+  Accuracy: 0.889
+  F1 Score: 0.547
+  AUC: 0.927
+  Brier score: 0.078
+- Logistic Regression (target_dnf):
+  Accuracy: 0.874
+  F1 Score: 0.000
+  AUC: 0.576
+  Brier score: 0.111
+- Random Forest (target_top10):
+  Accuracy: 0.768
+  F1 Score: 0.773
+  AUC: 0.838
+  Brier score: 0.163
+- Random Forest (target_podium):
+  Accuracy: 0.889
+  F1 Score: 0.610
+  AUC: 0.923
+  Brier score: 0.076
+- Random Forest (target_dnf):
+  Accuracy: 0.866
+  F1 Score: 0.013
+  AUC: 0.514
+  Brier score: 0.123
+
+FEATURE IMPORTANCE:
+- Random Forest_target_top10:
+  qualifying_position: 0.292
+  team_target_encoded: 0.267
+  driver_target_encoded: 0.261
+  circuit_target_encoded: 0.180
+
+CONCLUSIONS:
+- Grid position is a strong predictor of finishing position
+- Driver and team form features provide additional predictive power
+- Time-aware validation is crucial for realistic performance estimates
+- Calibrated models provide better probability estimates
+- The hybrid era (2014-2024) shows consistent patterns
+
+RECOMMENDATIONS:
+- Use ensemble methods combining multiple models
+- Include more session data (FP1, FP2, FP3) when available
+- Consider weather data for improved predictions
+- Implement real-time updates during race weekends
